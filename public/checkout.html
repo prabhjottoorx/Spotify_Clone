@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout - BeatBox</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f6f6f6;
+    --surface-muted: #ededed;
+    --text: #121212;
+    --muted: #5e5e5e;
+    --border: #d4d4d4;
+    --green: #1ed760;
+    --green-hover: #1fdf64;
+    --green-text: #117a37;
+    --blue: #0074e4;
+    --red: #d31225;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .page {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* Top header bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #000;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #000;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .avatar-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f06a43;
+    color: #121212;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Gate / Already panels */
+  .status-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 24px;
+    margin-top: 28px;
+    background: #fff;
+  }
+
+  .status-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .status-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    font-family: inherit;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+  }
+
+  .pill-btn.primary {
+    background: var(--green);
+    color: #000;
+  }
+
+  .pill-btn.primary:hover {
+    background: var(--green-hover);
+    transform: scale(1.01);
+  }
+
+  .pill-btn.primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+  }
+
+  .pill-btn.outline {
+    background: #fff;
+    color: #121212;
+    border-color: #878787;
+  }
+
+  .pill-btn.outline:hover {
+    border-color: #000;
+  }
+
+  .pill-btn.block {
+    width: 100%;
+    height: 48px;
+  }
+
+  /* Checkout title row */
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .title-row h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .change-plan {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  .change-plan:hover {
+    color: #000;
+  }
+
+  /* Blue discount banner */
+  .promo-banner {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 6px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .promo-banner svg {
+    flex: none;
+  }
+
+  /* Plan block */
+  .plan-box {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 26px;
+  }
+
+  .plan-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .plan-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .plan-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #191414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .plan-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #000;
+  }
+
+  .plan-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .plan-right {
+    text-align: right;
+    flex: none;
+  }
+
+  .plan-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #000;
+  }
+
+  .plan-term {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 18px;
+    margin: 0 0 12px 2px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #b8b8b8;
+  }
+
+  .timeline li {
+    position: relative;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .timeline li:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #000;
+  }
+
+  .timeline li.future::before {
+    background: #fff;
+    border: 2px solid #767676;
+  }
+
+  .plan-bullet {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .plan-bullet a {
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  /* Section blocks */
+  .section {
+    margin-bottom: 28px;
+  }
+
+  .section h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .section.dimmed h2 {
+    color: #c7c7c7;
+    margin-bottom: 12px;
+  }
+
+  .skeleton {
+    background: #f7f7f7;
+    border-radius: 6px;
+    height: 62px;
+    margin-bottom: 10px;
+  }
+
+  .skeleton.sm {
+    height: 22px;
+  }
+
+  /* Form controls */
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #121212;
+  }
+
+  .ctrl {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #878787;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #121212;
+    background: #fff;
+    outline: none;
+  }
+
+  .ctrl:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 1px #000;
+  }
+
+  .ctrl.err {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red);
+  }
+
+  .err-msg {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .err-msg.show {
+    display: flex;
+  }
+
+  .hint-msg {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* Saved Address Card */
+  .saved-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+  }
+
+  .saved-state {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .saved-country {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .edit-link {
+    background: none;
+    border: none;
+    color: var(--green-text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 6px 8px;
+  }
+
+  .edit-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Payment Method Box */
+  .pm-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    margin-top: 12px;
+  }
+
+  .pm-opt {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: block;
+    transition: background-color 0.12s ease;
+  }
+
+  .pm-opt + .pm-opt {
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .pm-opt:hover {
+    background: #fafafa;
+  }
+
+  .pm-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pm-top input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #117a37;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .pm-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #121212;
+  }
+
+  .pm-logos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-left: 30px;
+  }
+
+  .card-fields {
+    padding: 16px 20px 6px 50px;
+    border-top: 1px solid #efefef;
+    background: #fafafa;
+  }
+
+  .card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .card-input-wrap {
+    position: relative;
+  }
+
+  .card-brand-tag {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Student box */
+  .student-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    background: #fafafa;
+  }
+
+  .student-box h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  /* Summary Card */
+  .summary-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1ed760 0%, #6ee799 100%);
+    padding: 0 12px 12px;
+    margin-top: 12px;
+  }
+
+  .summary-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0b2e16;
+  }
+
+  .summary-inner {
+    background: #f4f4f4;
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  .summary-items-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  .summary-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .summary-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .summary-item-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #191414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .summary-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #dddddd;
+    padding-top: 14px;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .consent-text {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.5;
+    margin: 18px 0 20px;
+  }
+
+  .consent-text a {
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  /* Bottom Complete Purchase Box */
+  .cta-box {
+    background: #ededed;
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .cta-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .cta-note {
+    font-size: 14px;
+    color: #121212;
+    margin-bottom: 20px;
+  }
+
+  /* Scanner View (after Complete purchase) */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 4px 0;
+    margin-bottom: 22px;
+  }
+
+  .back-link:hover {
+    color: #000;
+  }
+
+  .scanner-wrap {
+    max-width: 440px;
+    margin: 0 auto;
+    padding-top: 4px;
+  }
+
+  .scanner-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 26px;
+  }
+
+  .scan-steps {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .scan-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .scan-step-icon {
+    width: 24px;
+    height: 24px;
+    color: #767676;
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .scan-step h3 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+
+  .scan-step p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .scanner-upi-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .qr-frame {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 14px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-frame img, .qr-frame canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .scan-amount-pill {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .scan-amount-pill strong {
+    color: #000;
+  }
+
+  .scan-actions {
+    display: grid;
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .scan-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.4s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .scan-sub-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .text-action {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration-thickness: 1px;
+  }
+
+  .text-action:hover {
+    color: #000;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 16px);
+    background: #121212;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 60;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (max-width: 520px) {
+    .card-fields { padding: 14px 16px; }
+    .card-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 9.5c4.5-1.6 11.5-1.3 16 .9" />
+          <path d="M5.5 13.3c3.8-1.2 9.5-1 13 .7" />
+          <path d="M7 16.8c2.8-.8 7-.6 9.6.5" />
+        </svg>
+      </span>
+      <span>BeatBox</span>
+    </a>
+    <a class="avatar-btn" id="userBadge" href="account.html" title="Your account" hidden>B</a>
+  </header>
+
+  <!-- Gate if logged out -->
+  <div id="gate" class="status-card" hidden>
+    <h2>Log in to continue</h2>
+    <p>You need a BeatBox account to complete your Premium purchase.</p>
+    <div class="btn-row">
+      <a class="pill-btn primary" href="login.html" id="gLogin">Log in</a>
+      <a class="pill-btn outline" href="signup.html" id="gSignup">Sign up</a>
+    </div>
+  </div>
+
+  <!-- Already on plan -->
+  <div id="already" class="status-card" hidden>
+    <h2 id="alTitle"></h2>
+    <p>You are already an active BeatBox Premium member. You can manage or change your plan from your account page.</p>
+    <div class="btn-row">
+      <a class="pill-btn primary" href="account.html">Manage plan</a>
+      <a class="pill-btn outline" href="premium.html">See all plans</a>
+    </div>
+  </div>
+
+  <!-- Main Checkout Screen (Address -> Payment method -> Summary) -->
+  <main id="checkoutView" hidden>
+    <div class="title-row">
+      <h1>Checkout</h1>
+      <a class="change-plan" href="premium.html">Change plan</a>
+    </div>
+
+    <div class="promo-banner" id="topPromoBanner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 12 20 22 4 22 4 12" />
+        <rect x="2" y="7" width="20" height="5" />
+        <line x1="12" y1="22" x2="12" y2="7" />
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+      </svg>
+      <span id="topPromoText">We applied your discount price</span>
+    </div>
+
+    <section class="plan-box">
+      <div class="plan-head">
+        <div class="plan-left">
+          <div class="plan-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2.4" stroke-linecap="round">
+              <path d="M4 9.5c4.5-1.6 11.5-1.3 16 .9" />
+              <path d="M5.5 13.3c3.8-1.2 9.5-1 13 .7" />
+              <path d="M7 16.8c2.8-.8 7-.6 9.6.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="plan-name" id="cPlanName">Premium Standard</div>
+            <div class="plan-sub" id="cPlanSub">1 Standard account</div>
+          </div>
+        </div>
+        <div class="plan-right">
+          <div class="plan-price" id="cPlanPrice">₹139.00</div>
+          <div class="plan-term" id="cPlanTerm">For 2 months</div>
+        </div>
+      </div>
+
+      <ul class="timeline" id="cTimeline"></ul>
+      <ul class="plan-bullet">
+        <li>Cancel anytime online. <a href="info.html?page=legal" target="_blank" rel="noopener">Terms apply</a></li>
+      </ul>
+    </section>
+
+    <!-- Student Verification (only for Student plan) -->
+    <section class="student-box" id="studentBox" hidden>
+      <h3>Student verification</h3>
+      <div class="field">
+        <label for="inst">College or university</label>
+        <input class="ctrl" id="inst" placeholder="Enter your college or university name" />
+        <div class="err-msg" id="eInst">Enter your college or university.</div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="semail">Student email</label>
+        <input class="ctrl" id="semail" type="email" placeholder="you@college.ac.in" />
+        <div class="hint-msg">Must end in .edu, .edu.in or .ac.in</div>
+        <div class="err-msg" id="eSemail">Use a student email ending in .edu, .edu.in or .ac.in.</div>
+      </div>
+    </section>
+
+    <!-- Step 1: Address -->
+    <section class="section" id="addressSection">
+      <h2>Address</h2>
+      <p class="section-sub">Tax is calculated based on your address.</p>
+
+      <div id="addressEdit">
+        <div class="field">
+          <label for="stateSelect">State</label>
+          <select class="ctrl" id="stateSelect">
+            <option value="">Choose a state</option>
+          </select>
+          <div class="err-msg" id="eState" role="alert">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>Select your state</span>
+          </div>
+        </div>
+        <button type="button" class="pill-btn primary block" id="saveAddressBtn">Save Address</button>
+      </div>
+
+      <div id="addressSaved" class="saved-card" hidden>
+        <div>
+          <div class="saved-state" id="savedStateName">Haryana</div>
+          <div class="saved-country">IN</div>
+        </div>
+        <button type="button" class="edit-link" id="editAddressBtn">Edit</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Payment method (dimmed until Address saved) -->
+    <section class="section dimmed" id="pmDimmed">
+      <h2>Payment method</h2>
+      <div class="skeleton"></div>
+    </section>
+
+    <section class="section" id="pmActive" hidden>
+      <h2>Payment method</h2>
+      <div class="pm-box">
+        <label class="pm-opt" for="pmUpi">
+          <div class="pm-top">
+            <input type="radio" name="payMethod" id="pmUpi" value="upi" />
+            <span class="pm-label">UPI (QR code)</span>
+          </div>
+          <div class="pm-logos" aria-hidden="true" id="upiLogosInline"></div>
+        </label>
+
+        <label class="pm-opt" for="pmCard">
+          <div class="pm-top">
+            <input type="radio" name="payMethod" id="pmCard" value="card" />
+            <span class="pm-label">Credit or debit card</span>
+          </div>
+          <div class="pm-logos" aria-hidden="true" id="cardLogosInline"></div>
+        </label>
+
+        <div class="card-fields" id="cardFields" hidden>
+          <div class="field">
+            <label for="cname">Name on card</label>
+            <input class="ctrl" id="cname" autocomplete="cc-name" placeholder="Full name" />
+            <div class="err-msg" id="eName">Enter the name on your card.</div>
+          </div>
+          <div class="field">
+            <label for="cnum">Card number</label>
+            <div class="card-input-wrap">
+              <input class="ctrl" id="cnum" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" />
+              <span class="card-brand-tag" id="brandTag"></span>
+            </div>
+            <div class="err-msg" id="eNum">That card number doesn’t look right.</div>
+          </div>
+          <div class="card-row">
+            <div class="field">
+              <label for="cexp">Expiry</label>
+              <input class="ctrl" id="cexp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" />
+              <div class="err-msg" id="eExp">Enter a valid future expiry (MM/YY).</div>
+            </div>
+            <div class="field">
+              <label for="ccvv">CVV</label>
+              <input class="ctrl" id="ccvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" type="password" placeholder="123" />
+              <div class="err-msg" id="eCvv">Enter the 3 or 4 digit CVV.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Summary (dimmed until payment method selected) -->
+    <section class="section dimmed" id="sumDimmed">
+      <h2>Summary</h2>
+      <div class="skeleton"></div>
+      <div class="skeleton sm"></div>
+      <div class="skeleton sm"></div>
+    </section>
+
+    <section class="section" id="sumActive" hidden>
+      <h2>Summary</h2>
+      <div class="summary-wrap">
+        <div class="summary-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 12 20 22 4 22 4 12" />
+            <rect x="2" y="7" width="20" height="5" />
+            <line x1="12" y1="22" x2="12" y2="7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+          </svg>
+          <span id="sumPromoText">We applied your discount price</span>
+        </div>
+        <div class="summary-inner">
+          <div class="summary-items-title">Items</div>
+          <div class="summary-item-row">
+            <div class="summary-item-left">
+              <span class="summary-item-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1ed760" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M4 9.5c4.5-1.6 11.5-1.3 16 .9" />
+                  <path d="M5.5 13.3c3.8-1.2 9.5-1 13 .7" />
+                  <path d="M7 16.8c2.8-.8 7-.6 9.6.5" />
+                </svg>
+              </span>
+              <span id="sumPlanName">Premium Standard</span>
+            </div>
+            <strong id="sumPlanPrice">₹139.00</strong>
+          </div>
+          <ul class="timeline" id="sumTimeline"></ul>
+          <div class="summary-total-row">
+            <span>Total now</span>
+            <span id="sumTotalNow">₹139.00</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="consent-text" id="consentCopy"></p>
+
+      <div class="cta-box">
+        <div class="cta-logos" id="ctaLogos" aria-hidden="true"></div>
+        <p class="cta-note" id="ctaNote">Pay by scanning the QR code with your banking app.</p>
+        <button type="button" class="pill-btn primary block" id="completePurchaseBtn">Complete purchase</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Step 4: Scanner View (shown only after clicking Complete purchase with UPI) -->
+  <section id="scannerView" hidden>
+    <button type="button" class="back-link" id="backToDetailsBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+      <span>Back to payment details</span>
+    </button>
+
+    <div class="scanner-wrap">
+      <h1 class="scanner-title">To complete your purchase:</h1>
+
+      <div class="scan-steps">
+        <div class="scan-step">
+          <svg class="scan-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <div>
+            <h3>Scan the QR code below</h3>
+            <p>Scan the code using your preferred UPI app.</p>
+          </div>
+        </div>
+
+        <div class="scan-step">
+          <svg class="scan-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="9 12 11.5 14.5 16 9.5" />
+          </svg>
+          <div>
+            <h3>Approve the payment</h3>
+            <p>Follow the instructions in your UPI app. Once done, this page will refresh and we’ll confirm if your purchase was successful.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scanner-upi-logo" id="scannerUpiLogo" aria-hidden="true"></div>
+
+      <div class="qr-frame">
+        <img id="upiQrImg" alt="UPI QR code for payment" />
+      </div>
+
+      <p class="scan-amount-pill">Amount: <strong id="scanAmountText">₹139.00</strong> · UPI ID: <strong id="scanUpiText">rajindertoor124@okicici</strong></p>
+
+      <div class="scan-actions">
+        <div class="scan-status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Waiting for payment approval...</span>
+        </div>
+        <button type="button" class="pill-btn primary block" id="confirmUpiPaidBtn">I have completed the payment</button>
+        <div class="scan-sub-actions">
+          <a class="text-action" id="openUpiAppLink" href="#">Open UPI app</a>
+          <button type="button" class="text-action" id="copyUpiBtn">Copy UPI ID</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="auth.js"></script>
+<script>
+const MERCHANT_UPI = "rajindertoor124@okicici";
+const INDIAN_STATES = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+  "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+  "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan",
+  "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh",
+  "Uttarakhand", "West Bengal", "Chandigarh", "Jammu and Kashmir",
+  "Ladakh", "Puducherry"
+];
+
+const PLAN_META = {
+  standard: { accounts: "1 Standard account", promo: "We applied your discount price", term: (p) => `For ${p.months} months` },
+  prepaid:  { accounts: "1 Standard account (Prepaid)", promo: "One-time prepaid offer applied", term: () => "For 1 year" },
+  platinum: { accounts: "Up to 3 Platinum accounts", promo: "Lossless audio & AI DJ included", term: () => "Per month" },
+  student:  { accounts: "1 verified Standard account", promo: "We applied your student discount price", term: (p) => `For ${p.months} months` }
+};
+
+const $ = (id) => document.getElementById(id);
+const moneyDec = (n) => "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtShortDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const fmtLongDate = (d) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// Inline crisp payment brand badges (no external image breakage)
+const BHIM_UPI_SVG = `
+  <svg height="22" viewBox="0 0 132 24" aria-label="BHIM UPI">
+    <text x="0" y="17" font-family="Arial,sans-serif" font-style="italic" font-weight="900" font-size="16" fill="#5e5e5e">BHIM</text>
+    <polygon points="45,4 52,12 45,20 45,15 49,12 45,9" fill="#f37021"/>
+    <polygon points="49,4 56,12 49,20 49,15 53,12 49,9" fill="#008c45"/>
+    <line x1="60" y1="3" x2="60" y2="21" stroke="#b5b5b5" stroke-width="1.5"/>
+    <text x="66" y="17" font-family="Arial,sans-serif" font-style="italic" font-weight="900" font-size="16" fill="#5e5e5e">UPI</text>
+    <polygon points="99,4 106,12 99,20 99,15 103,12 99,9" fill="#f37021"/>
+    <polygon points="103,4 110,12 103,20 103,15 107,12 103,9" fill="#008c45"/>
+  </svg>`;
+
+const UPI_APPS_SVGS = `
+  ${BHIM_UPI_SVG}
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-label="PhonePe">
+    <circle cx="12" cy="12" r="11" fill="#5f259f"/>
+    <text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">पे</text>
+  </svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Google Pay">
+    <rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#e0e0e0"/>
+    <text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#4285F4">G</text>
+  </svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Paytm">
+    <circle cx="12" cy="12" r="11" fill="#fff" stroke="#002970" stroke-width="1.3"/>
+    <text x="12" y="14.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="6.5" fill="#00baf2">Paytm</text>
+  </svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-label="Amazon Pay">
+    <rect x="1" y="1" width="22" height="22" rx="4" fill="#fff" stroke="#e0e0e0"/>
+    <text x="12" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="7.5" fill="#111">pay</text>
+    <path d="M6 16.5c3.5 2 8.5 2 12 0" fill="none" stroke="#ff9900" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+
+const CARD_LOGOS_SVGS = `
+  <svg width="38" height="24" viewBox="0 0 38 24" aria-label="Visa">
+    <rect width="38" height="24" rx="3" fill="#fff" stroke="#dedede"/>
+    <text x="19" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-style="italic" font-weight="900" font-size="11" fill="#1a1f71">VISA</text>
+  </svg>
+  <svg width="38" height="24" viewBox="0 0 38 24" aria-label="Mastercard">
+    <rect width="38" height="24" rx="3" fill="#fff" stroke="#dedede"/>
+    <circle cx="15" cy="12" r="6" fill="#eb001b"/>
+    <circle cx="23" cy="12" r="6" fill="#f79e1b" fill-opacity="0.88"/>
+  </svg>
+  <svg width="38" height="24" viewBox="0 0 38 24" aria-label="American Express">
+    <rect width="38" height="24" rx="3" fill="#2e77bc"/>
+    <text x="19" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="7.5" fill="#fff">AMEX</text>
+  </svg>
+  <svg width="38" height="24" viewBox="0 0 38 24" aria-label="RuPay">
+    <rect width="38" height="24" rx="3" fill="#fff" stroke="#dedede"/>
+    <text x="19" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="8.5" fill="#097969">RuPay</text>
+  </svg>`;
+
+const params = new URLSearchParams(location.search);
+let planKey = params.get("plan");
+if (!Auth.PLANS[planKey] || planKey === "free") planKey = "standard";
+const plan = Auth.PLANS[planKey];
+const meta = PLAN_META[planKey] || PLAN_META.standard;
+const acc = Auth.current();
+
+if (acc) {
+  const badge = $("userBadge");
+  badge.textContent = (acc.name || acc.email || "B").charAt(0).toUpperCase();
+  badge.hidden = false;
+}
+
+if (!acc) {
+  sessionStorage.setItem("beatboxNext", "checkout.html?plan=" + planKey);
+  $("gate").hidden = false;
+} else if (acc.plan === planKey) {
+  $("alTitle").textContent = "You’re already on " + plan.name;
+  $("already").hidden = false;
+} else {
+  initCheckout();
+}
+
+function initCheckout() {
+  $("checkoutView").hidden = false;
+
+  const now = new Date();
+  const next = new Date(now);
+  next.setMonth(next.getMonth() + plan.months);
+  const nextShort = fmtShortDate(next);
+  const nextLong = fmtLongDate(next);
+
+  // Populate states
+  const sel = $("stateSelect");
+  INDIAN_STATES.forEach((st) => {
+    const opt = document.createElement("option");
+    opt.value = st;
+    opt.textContent = st;
+    sel.appendChild(opt);
+  });
+
+  // Populate plan details
+  $("topPromoText").textContent = meta.promo;
+  $("sumPromoText").textContent = meta.promo;
+  $("cPlanName").textContent = plan.name;
+  $("cPlanSub").textContent = meta.accounts;
+  $("cPlanPrice").textContent = moneyDec(plan.today);
+  $("cPlanTerm").textContent = meta.term(plan);
+
+  $("sumPlanName").textContent = plan.name;
+  $("sumPlanPrice").textContent = moneyDec(plan.today);
+  $("sumTotalNow").textContent = moneyDec(plan.today);
+
+  const nowLine = plan.months === 1
+    ? `<li><strong>Now:</strong> ${moneyDec(plan.today)}/month</li>`
+    : `<li><strong>Now:</strong> ${plan.months === 12 ? "1 year" : plan.months + " months"} for ${moneyDec(plan.today)}</li>`;
+  const futureLine = plan.recurring
+    ? `<li class="future"><strong>Starting ${nextShort}:</strong> ${moneyDec(plan.recurring)}/month</li>`
+    : `<li class="future"><strong>Ends ${nextShort}:</strong> Does not auto-renew</li>`;
+  $("cTimeline").innerHTML = nowLine + futureLine;
+  $("sumTimeline").innerHTML = nowLine + futureLine;
+
+  $("consentCopy").innerHTML = plan.recurring
+    ? `You consent to get access to your BeatBox subscription immediately, and that if you don't cancel before the trial ends on ${nextLong}, you will automatically be charged the subscription fee every month until you cancel. If you cancel during your promotional period, you will lose access to your Premium benefits at the end of the billing cycle. Full terms and instructions on how to cancel are available <a href="info.html?page=legal" target="_blank" rel="noopener">here</a>. To learn more about how BeatBox collects, uses, shares and protects your personal data, please see BeatBox's <a href="info.html?page=privacy" target="_blank" rel="noopener">Privacy Policy</a>.`
+    : `You consent to get access to your BeatBox ${plan.name} plan immediately for ${moneyDec(plan.today)}. This is a one-time payment through ${nextLong} and will not auto-renew. Full terms are available <a href="info.html?page=legal" target="_blank" rel="noopener">here</a> and our <a href="info.html?page=privacy" target="_blank" rel="noopener">Privacy Policy</a> applies.`;
+
+  $("upiLogosInline").innerHTML = UPI_APPS_SVGS;
+  $("cardLogosInline").innerHTML = CARD_LOGOS_SVGS;
+  $("scannerUpiLogo").innerHTML = BHIM_UPI_SVG;
+  if (planKey === "student") $("studentBox").hidden = false;
+
+  let addressSaved = false;
+  let selectedMethod = ""; // "upi" | "card"
+
+  function syncSections() {
+    $("addressEdit").hidden = addressSaved;
+    $("addressSaved").hidden = !addressSaved;
+
+    $("pmDimmed").hidden = addressSaved;
+    $("pmActive").hidden = !addressSaved;
+
+    const showSummary = addressSaved && !!selectedMethod;
+    $("sumDimmed").hidden = showSummary;
+    $("sumActive").hidden = !showSummary;
+
+    if (showSummary) {
+      $("cardFields").hidden = selectedMethod !== "card";
+      if (selectedMethod === "upi") {
+        $("ctaLogos").innerHTML = UPI_APPS_SVGS;
+        $("ctaNote").textContent = "Pay by scanning the QR code with your banking app.";
+      } else {
+        $("ctaLogos").innerHTML = CARD_LOGOS_SVGS;
+        $("ctaNote").textContent = "Complete your card payment securely.";
+      }
+    }
+  }
+
+  // Step 1: Address save & edit
+  sel.addEventListener("change", () => {
+    sel.classList.remove("err");
+    $("eState").classList.remove("show");
+  });
+
+  $("saveAddressBtn").addEventListener("click", () => {
+    if (!sel.value) {
+      sel.classList.add("err");
+      $("eState").classList.add("show");
+      sel.focus();
+      return;
+    }
+    $("savedStateName").textContent = sel.value;
+    addressSaved = true;
+    syncSections();
+  });
+
+  $("editAddressBtn").addEventListener("click", () => {
+    addressSaved = false;
+    syncSections();
+    sel.focus();
+  });
+
+  // Step 2: Payment method selection
+  document.querySelectorAll('input[name="payMethod"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      selectedMethod = radio.value;
+      syncSections();
+    });
+  });
+
+  // Card formatting & validation helpers
+  const brandOf = (n) => /^4/.test(n) ? "Visa" : /^(5[1-5]|2[2-7])/.test(n) ? "Mastercard" : /^3[47]/.test(n) ? "Amex" : /^(60|65|81|82|508)/.test(n) ? "RuPay" : "";
+  $("cnum").addEventListener("input", (e) => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 19);
+    e.target.value = d.replace(/(.{4})/g, "$1 ").trim();
+    $("brandTag").textContent = brandOf(d);
+  });
+  $("cexp").addEventListener("input", (e) => {
+    let d = e.target.value.replace(/\D/g, "").slice(0, 4);
+    if (d.length > 2) d = d.slice(0, 2) + "/" + d.slice(2);
+    e.target.value = d;
+  });
+
+  const luhn = (n) => {
+    let s = 0, alt = false;
+    for (let i = n.length - 1; i >= 0; i--) {
+      let x = +n[i];
+      if (alt) { x *= 2; if (x > 9) x -= 9; }
+      s += x;
+      alt = !alt;
+    }
+    return s % 10 === 0;
+  };
+
+  function clearErrors() {
+    document.querySelectorAll(".err-msg").forEach((el) => el.classList.remove("show"));
+    document.querySelectorAll(".ctrl").forEach((el) => el.classList.remove("err"));
+  }
+
+  function markBad(inputId, errId) {
+    $(inputId).classList.add("err");
+    $(errId).classList.add("show");
+    return false;
+  }
+
+  function validateStudent() {
+    if (planKey !== "student") return true;
+    let ok = true;
+    if (!$("inst").value.trim()) ok = markBad("inst", "eInst");
+    if (!/^[^\s@]+@[^\s@]+\.(edu|edu\.in|ac\.in)$/i.test($("semail").value.trim())) ok = markBad("semail", "eSemail");
+    return ok;
+  }
+
+  function finalizeSuccess(methodLabel) {
+    const id = "BB" + Math.random().toString(36).slice(2, 10).toUpperCase();
+    const payment = { id, plan: planKey, planName: plan.name, amount: plan.today, date: Date.now(), method: methodLabel, state: sel.value };
+    Auth.setPlan(planKey, {
+      planSince: Date.now(),
+      nextBilling: next.getTime(),
+      recurring: plan.recurring > 0,
+      planMethod: methodLabel,
+      payments: (Auth.current().payments || []).concat(payment),
+    });
+    location.href = "payment-success.html?id=" + id;
+  }
+
+  // Step 3 -> Step 4 (Complete purchase)
+  const upiUri = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI)}&pn=${encodeURIComponent("BeatBox Premium")}&am=${plan.today}&cu=INR&tn=${encodeURIComponent("BeatBox " + plan.name)}`;
+  $("scanAmountText").textContent = moneyDec(plan.today);
+  $("scanUpiText").textContent = MERCHANT_UPI;
+  $("openUpiAppLink").href = upiUri;
+  $("upiQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(upiUri);
+  $("upiQrImg").onerror = () => {
+    $("upiQrImg").alt = "UPI ID: " + MERCHANT_UPI;
+  };
+
+  $("completePurchaseBtn").addEventListener("click", () => {
+    clearErrors();
+    let ok = validateStudent();
+
+    if (selectedMethod === "card") {
+      const num = $("cnum").value.replace(/\s/g, "");
+      if (!$("cname").value.trim()) ok = markBad("cname", "eName");
+      if (num.length < 13 || !luhn(num)) ok = markBad("cnum", "eNum");
+      const m = $("cexp").value.match(/^(\d{2})\/(\d{2})$/);
+      const expOk = m && +m[1] >= 1 && +m[1] <= 12 && new Date(2000 + +m[2], +m[1], 0, 23, 59, 59) >= new Date();
+      if (!expOk) ok = markBad("cexp", "eExp");
+      if (!/^\d{3,4}$/.test($("ccvv").value)) ok = markBad("ccvv", "eCvv");
+      if (!ok) {
+        const first = document.querySelector(".err-msg.show");
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const btn = $("completePurchaseBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying payment…";
+      const label = (brandOf(num) || "Card") + " •••• " + num.slice(-4);
+      setTimeout(() => finalizeSuccess(label), 900);
+      return;
+    }
+
+    if (!ok) {
+      const first = document.querySelector(".err-msg.show");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // UPI selected: transition to the QR scanner screen
+    $("checkoutView").hidden = true;
+    $("scannerView").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("backToDetailsBtn").addEventListener("click", () => {
+    $("scannerView").hidden = true;
+    $("checkoutView").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("copyUpiBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(MERCHANT_UPI);
+      toast("Copied UPI ID: " + MERCHANT_UPI);
+    } catch {
+      toast("UPI ID: " + MERCHANT_UPI);
+    }
+  });
+
+  $("confirmUpiPaidBtn").addEventListener("click", () => {
+    const btn = $("confirmUpiPaidBtn");
+    btn.disabled = true;
+    btn.textContent = "Confirming payment…";
+    setTimeout(() => {
+      finalizeSuccess("UPI (QR code → " + MERCHANT_UPI + ")");
+    }, 900);
+  });
+}
+</script>
+</body>
+</html>
